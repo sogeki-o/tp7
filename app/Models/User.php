@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -44,5 +45,11 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    public function admin(){
+        return $this->belongsTo(Admin::class);
+    }
+    public function clients(){
+        return $this->belongsTo(Client::class);    
     }
 }
